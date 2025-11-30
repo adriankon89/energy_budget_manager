@@ -10,15 +10,26 @@ services:
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        public: false
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
     App\:
-        resource: '../src/'
-        exclude:
-            - '../src/DependencyInjection/'
-            - '../src/Entity/'
-            - '../src/Kernel.php'
+        resource: '../src/*'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    # Explicitly register in-memory repository implementations
+    App\Infrastructure\Persistence\InMemory\InMemoryPersonRepository: ~
+    App\Infrastructure\Persistence\InMemory\InMemoryTaskRepository: ~
+    App\Infrastructure\Persistence\InMemory\InMemoryPowerUpRepository: ~
+
+    # Alias domain repository interfaces to concrete implementations
+    App\Domain\EnergyManagement\Repository\PersonRepository: '@App\Infrastructure\Persistence\InMemory\InMemoryPersonRepository'
+    App\Domain\EnergyManagement\Repository\TaskRepository: '@App\Infrastructure\Persistence\InMemory\InMemoryTaskRepository'
+    App\Domain\EnergyManagement\Repository\PowerUpRepository: '@App\Infrastructure\Persistence\InMemory\InMemoryPowerUpRepository'
+
+    # Application services will be autowired
+    App\Application\Service\UsePowerUpService: ~
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
