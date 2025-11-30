@@ -43,4 +43,3 @@ Further work
 - Add additional tests and controller functional tests.
 - Seed PowerUp definitions (coffee, nap) with desired parameters.
 
-If you want, I can add example seed code or CI/test configuration next.
